@@ -48,10 +48,12 @@ footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--outline);colo
 <li>A recording lasts up to 15 seconds. It goes to TunTun's server in the European Union and to the music recognition service ACRCloud, which processes it in Ireland. <strong>Neither keeps the sound</strong>, unless you turn on &quot;Help improve TunTun&quot; (for people aged 18 or older); then our server keeps it.</li>
 <li>There is no account. We do not ask for your name, email, phone number, location or contacts. A random identifier of the app installation links your searches.</li>
 <li>For 30 days the server keeps facts about each search, without the sound: what was found and what you confirmed.</li>
+<li>If you narrow a search by typing words you remember or a description of the song (when that is switched on), the text is used for that search only and never kept: it goes to a lyrics search and to the AI service of Anthropic (section 2.9).</li>
 <li>Your voice is never used to identify you or to guess anything about you.</li>
 <li>We do not sell or share your data. There are no ads, no advertising identifier and no analytics or tracking tools.</li>
+<li>If you pay to open a result, the App Store or Google Play takes the payment: we never see your card or bank details. Our server keeps a record of the purchase (the store, the product, the store's key for it, the search it opened) and counts your free results and the unlocks you got back, until you delete your data (section 2.10).</li>
 <li>&quot;Delete my data&quot; in Settings erases everything the server keeps about your installation, and &quot;Get a copy of my data&quot; gives you all of it as a file. For anything else, write to talero.dev@gmail.com and quote the installation code from Settings → About.</li>
-<li>TunTun is for people aged 13 or older (14 in Quebec and South Korea). It is not offered in the Russian Federation.</li>
+<li>TunTun is for people aged 13 or older (14 in Quebec and South Korea).</li>
 </ul>
 <h2>1. Who is responsible</h2>
 <p>The controller of your data is <strong>Talero Apps</strong>, {{OPERATOR_ADDRESS}}, {{OPERATOR_COUNTRY}}. Email: <strong>talero.dev@gmail.com</strong>.</p>
@@ -89,7 +91,8 @@ footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--outline);colo
 <li>the language, how and in which window the search was started, the platform, the app version and the analysis module version;</li>
 <li>the list of songs found, with a confidence figure and which search method proposed each; your answers &quot;That's it&quot;, &quot;Not this one&quot;, &quot;None of these&quot;, and when you gave them;</li>
 <li>which search methods were called, with what result and how long they took, without the sound and without the content of the requests or responses;</li>
-<li>whether the search counted against the daily free limit, and the count of counted searches per day.</li>
+<li>whether the search counted against the daily free limit, and the count of counted searches per day;</li>
+<li>for each hint added to the search (section 2.9): its kind, its time and the songs each search method found with it; for a typed text only a keyed checksum (HMAC-SHA256 with a secret key kept on the server, so the text cannot be guessed back from it) and its length, never the text; and the count of descriptions per day for their daily limit.</li>
 </ul>
 <p>The numbers computed from your recording and its checksum come from your voice. We treat them as personal data and delete them with the search.</p>
 <h3>2.4. The installation</h3>
@@ -120,7 +123,8 @@ footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--outline);colo
 <li>the installation key and identifier;</li>
 <li>the search history, in a file of the app: time, outcome, the song found or confirmed; no sound;</li>
 <li>your answer to &quot;Help improve TunTun&quot;;</li>
-<li>interface settings: language, vibration, sound cue, and a mark that the first screen was seen.</li>
+<li>interface settings: language, vibration, sound cue, and a mark that the first screen was seen;</li>
+<li>if you paid to open a result: the store's proof of a purchase our server has not confirmed yet, with the search it is for, until the server answers (section 2.10); a closed result in your history is kept like any other entry, without its title until it is opened.</li>
 </ul>
 <p>These items are kept only because the service you asked for needs them; nothing is stored on your phone for any other purpose. The recording lives only in the phone's memory while the search runs; the app writes no sound file.</p>
 <p>The app keeps these items out of backups and transfers to a new phone: on Android it takes no part in the system backup or device transfer; on iPhone the installation key is kept in the Keychain for this device only and the history folder is excluded from backups.</p>
@@ -130,19 +134,38 @@ footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--outline);colo
 <li><strong>iPhone, the Live Activity</strong>: after a search the title and artist of the first song are visible on the Lock Screen and in the Dynamic Island until you open it or the system removes it. You can switch Live Activities off in the iPhone's settings.</li>
 </ul>
 <h3>2.7. What we do not collect</h3>
-<p>We do not collect your name, email, phone number, contacts, photos, precise or approximate location, the phone model, an advertising identifier or your IP address. We do not keep lyrics or recognised words, typed hints, the installation key itself, or the keys and responses of other services.</p>
+<p>We do not collect your name, email, phone number, contacts, photos, precise or approximate location, the phone model, an advertising identifier, your IP address, or your card, bank or other payment details. We do not keep lyrics or recognised words, typed hints, the installation key itself, or the keys and responses of other services.</p>
 <p>About the IP address precisely: the server uses the address a request comes from to limit how many installations can register from one address (at most 10 per hour) and how many requests with an invalid installation key it accepts from one address (at most 60 per hour). For IPv6 it uses the first half of the address. The address lives only in the server's working memory for up to about an hour, is written neither to the database nor to a log, and is gone after a restart. The web server in front of TunTun keeps no access log and drops the client's address from its error log.</p>
 <h3>2.8. Your voice</h3>
 <p>TunTun uses your recording only to find the song. We do not create a voiceprint or any other template of your voice, we do not try to recognise who is singing or tell speakers apart, and we do not estimate your age, gender, emotions, health or any other trait from your voice. The numbers we compute describe the melody (the shape of the tune, with the key and your own pitch removed) and the kind of sound (humming, singing, whistling, tapping); they cannot be used to recognise you. Your recordings and these numbers are not used as biometric data, and TunTun collects no health data.</p>
+<h3>2.9. Narrowing a search: another part, words, a description</h3>
+<p>When TunTun is not sure, or none of the songs is right, you can add a hint to the same search. Each hint makes the server rank the songs again; songs you rejected never come back in that search. A search takes hints for 30 minutes after it started, and at most 6 in all.</p>
+<ul>
+<li><strong>Hum another part</strong>: a new recording, handled exactly as in sections 2.1 to 2.5 (and kept only if &quot;Help improve TunTun&quot; is on). It counts against the daily free limit like a search.</li>
+<li><strong>Words you remember</strong> and <strong>a description</strong> (&quot;female voice, 2000s, from an ad&quot;): 2 to 200 characters you type. Our server holds the text in memory while it handles the request and sends it to a lyrics search and, for a description (or when the lyrics search finds nothing), to Anthropic's AI service (section 4). The AI service only suggests possible songs; we check each suggestion against a music catalogue and show only songs that exist, marked &quot;Suggested by AI from what you typed&quot;. The text is never written to a file, a database, a log or a cache: the server keeps only its checksum and length with the search (section 2.3). Descriptions have their own daily limit (5 a day now); typed words have none.</li>
+<li>These two kinds of hint are switched off until we announce them; while they are off, nothing you type leaves your phone, because the app does not offer them. Type no names, addresses or other personal details: only the song is needed.</li>
+</ul>
+<h3>2.10. Paid unlocks: your purchases</h3>
+<p>The first 3 confident results of an installation are free; after that a confident result opens for a one-time purchase (terms of use, section 4.2). Paid unlocks are switched off until we announce them, and the app offers them only where the App Store or Google Play can take the payment.</p>
+<ul>
+<li><strong>The payment is between you and the store.</strong> You buy in the App Store or Google Play, with your store account. The store takes the payment and keeps its own records of it under its own privacy policy (section 4). We never receive your name, email, card, bank or other payment details from the store.</li>
+<li><strong>What the app sends to our server</strong> when you buy: which store, which product, the store's proof of the purchase (on iPhone the transaction signed by Apple, on Android the purchase token of Google Play) and the search it is for. It goes with your installation key, like every request. The app also gives the store the search's random identifier with the purchase, so that the purchase can be matched to the search (Google Play keeps it as the purchase's profile identifier, Apple as its app account token) <strong>[unverified]</strong>. It says nothing about you.</li>
+<li><strong>What our server does with it.</strong> It checks the proof with the store: it verifies Apple's signature, or asks Google Play about the token. As the stores make them, the signed transaction and Google's answer also carry other details of the purchase, such as dates and the country of the store account <strong>[unverified]</strong>; the server reads what it needs and discards the rest. It then opens the result and marks the purchase as used up with the store (on Google Play the server does this; on iPhone the app does it after the server's answer). The stores also tell our server when a purchase is refunded; the server checks such a message with the store and marks the purchase refunded. A refund does not close the result again.</li>
+<li><strong>What our server keeps.</strong> Per purchase: the store; the product; the store's key for the purchase (Apple's transaction identifier, or on Google Play the purchase token, which the server needs to ask Google about the purchase); the installation and the search it was for; its state (purchased, waiting for payment, used up, refunded); whether it is a test purchase; whether it was used up with the store; when it was first seen and last checked. Per installation: how many free confident results it has used, how many unlocks it has been given back and how many this month. Per search: whether its result is open or closed, how it was opened (free, with an unlock given back, or with a purchase) and whether it has given an unlock back. Of each message from a store it keeps only its identifier, kind, time, the purchase it concerns and what the server did with it, never its content. The signed transaction is not kept.</li>
+<li><strong>What it is used for</strong>: only to open the results you paid for, to count your free results, to give an unlock back after a wrong paid result, and to keep a payment that arrives after its search was deleted as an unlock. Never for advertising, never to profile you, never shared with anyone except the store it came from.</li>
+<li><strong>How long.</strong> Until you delete your data or the installation is erased (section 6) <strong>[unverified]</strong>: the counts are what keep the 3 free results to 3, so they are not deleted with the 30-day searches. What happens to a purchase's link to its search when the search is deleted after 30 days is settled by the billing code, not yet built <strong>[unverified]</strong>.</li>
+<li>&quot;Delete my data&quot; deletes all of it from our server (section 7). A purchase cannot be restored on another installation, and a new installation starts with 3 free results.</li>
+</ul>
 <h2>3. Why we may do this (legal bases)</h2>
 <div class="table"><table>
 <thead><tr><th scope="col">What we do</th><th scope="col">Why</th><th scope="col">Legal basis</th></tr></thead>
 <tbody>
-<tr><td>Process your recording in memory, send it to ACRCloud, return the results; keep the facts about a search for 30 days so you can see and confirm the answer and a repeated upload is not counted twice; apply the daily free limit</td><td>To do the search you asked for</td><td>Performance of our contract with you, the terms of use (GDPR and UK GDPR Art 6(1)(b))</td></tr>
+<tr><td>Process your recording, and the words or description you add (section 2.9), in memory, send them to the services that search for the song (section 4), return the results; keep the facts about a search for 30 days so you can see and confirm the answer and a repeated upload is not counted twice; apply the daily free limit</td><td>To do the search you asked for</td><td>Performance of our contract with you, the terms of use (GDPR and UK GDPR Art 6(1)(b))</td></tr>
 <tr><td>Limit requests per address (address in memory for up to an hour), block abuse, cap our costs, keep server logs for 14 days and database copies for 7 days, read counts of searches and outcomes that point to no one</td><td>To keep the service secure and working, prevent abuse and fraud, control costs and measure service quality</td><td>Our legitimate interests (Art 6(1)(f)); you can object (section 7)</td></tr>
 <tr><td>Keep recordings while &quot;Help improve TunTun&quot; is on</td><td>To improve recognition</td><td>Your consent (Art 6(1)(a)), which you can withdraw at any time</td></tr>
 <tr><td>Keep the consent log and the erasure journal; answer your requests</td><td>To prove your consent and keep erasures in force after a restore</td><td>Legal obligation (Art 6(1)(c), with Art 7(1) and Art 17)</td></tr>
 <tr><td>Keep the installation key, history and settings on your phone</td><td>They are needed for the service you asked for</td><td>Strictly necessary storage (ePrivacy Directive Art 5(3))</td></tr>
+<tr><td>Count the free confident results and the unlocks given back; check a purchase with the store, keep its record and its link to the search, open the result, follow the store's messages about it (section 2.10); keep a purchase the server has not confirmed yet on your phone</td><td>To open the result you paid for and apply the free results and unlocks the terms promise</td><td>Performance of our contract with you, the terms of use (Art 6(1)(b)); on the phone, strictly necessary storage (ePrivacy Directive Art 5(3))</td></tr>
 </tbody>
 </table></div>
 <p>The same purposes are mapped to the bases of other laws in section 13.</p>
@@ -152,20 +175,26 @@ footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--outline);colo
 <tbody>
 <tr><td><strong>ACRCloud PTE. LTD.</strong>, Singapore: the music recognition service, our processor</td><td>The sound file of each search and the technical fields of our request (access key, signature, time). No installation identifier, language, region or other fact about you; the request comes from our server, not from your phone</td><td>To find the song. Our ACRCloud project processes in Ireland (EU). Under ACRCloud's terms and data processing agreement it does not keep the sound after processing, archive it or train on it; it keeps the fingerprint, identifiers and result of a request while our ACRCloud plan lasts. Its sub-processors are Amazon Web Services (hosting) and Auth0/Okta (account sign-in, no sound)</td></tr>
 <tr><td>Our hosting provider in the European Union, our processor</td><td>Everything the server keeps, on its machines</td><td>To run the service, under a data processing agreement</td></tr>
+<tr><td><strong>Anthropic PBC</strong>, United States: an AI service, our processor. Only while the description helper or the lyrics fallback is switched on (section 2.9)</td><td>The words or description you typed, with a fixed instruction from us. No sound, no installation identifier, region or other fact about you; the request comes from our server, not from your phone</td><td>To work out which songs the text may mean. Every suggestion is checked against a music catalogue before you see it. Under our agreement and its data processing terms Anthropic processes the text only to answer our request and does not use it to train its models <strong>[unverified]</strong></td></tr>
+<tr><td>A lyrics search service, our processor, once one is chosen and switched on</td><td>The words you typed, from our server</td><td>To find songs whose words match. It will be named here before it is switched on</td></tr>
 <tr><td><strong>Apple</strong>, as an independent controller</td><td>When a result card shows artwork or a short preview from Apple Music, your phone loads it directly from Apple's servers, so Apple receives your phone's IP address and which item was loaded. If an update turns on ShazamKit (iPhone only, off in 1.0), the phone also sends Apple a signature of the sound (not the sound itself) to match the song</td><td>To show artwork, play the preview, match a recording. Apple's policy: <a href="https://www.apple.com/legal/privacy/">https://www.apple.com/legal/privacy/</a></td></tr>
 <tr><td>Apple and Google, as independent controllers</td><td>If you allowed your phone to share analytics or diagnostics with app developers, they give us crash reports and statistics about the app under their own terms. The app itself has no analytics or crash tool</td><td>To fix crashes. <a href="https://www.apple.com/legal/privacy/">https://www.apple.com/legal/privacy/</a> and <a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a></td></tr>
+<tr><td>Apple (App Store) and Google (Google Play), as independent controllers, for paid unlocks</td><td>The payment and your store account are theirs: you buy from them, under their terms and privacy policies. With the purchase the app gives them the search's random identifier (section 2.10). From our server they receive only our checks of a purchase and, on Google Play, our request to mark it used up: the transaction identifier or the purchase token, with our app's identity; nothing else about you</td><td>To sell the unlock, take the payment, refund it, and answer our checks (section 2.10)</td></tr>
+<tr><td>Google, for the Play Billing library in the Android app (from version 1.1)</td><td>The Android app contains Google's Play Billing library, which talks to the Google Play app on your phone to show the store's purchase screen. Like other Google libraries it may send diagnostic data to Google under Google's terms; what that data is, we have not verified <strong>[unverified]</strong></td><td>To make purchases through Google Play. <a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a></td></tr>
 <tr><td>Music services (Apple Music, Spotify, YouTube, Deezer and others)</td><td>Nothing, until you tap a link on a result card; then their app or site opens on that song or a search for it</td><td>So you can listen. Their own terms apply there</td></tr>
 <tr><td>Authorities</td><td>Only what a law that binds us requires, and only after we have checked the request</td><td>To comply with the law</td></tr>
 </tbody>
 </table></div>
-<p>The app names the recognition services it uses in Settings → About. No speech recognition or lyrics search service receives anything in version 1.0.</p>
+<p>The app names the recognition services it uses in Settings → About. No speech recognition or lyrics search service receives anything in version 1.0; from version 1.1 a lyrics search and Anthropic receive typed text, and only while those features are switched on (section 2.9).</p>
+<p>If you share a song you found, the app gives the share menu of your phone an image and a line of text with the song's title and artist and the address of this site; you choose where it goes, and we receive nothing from it.</p>
 <p><strong>We do not sell your data and we do not share it for advertising.</strong> We show no ads, use no advertising identifier and let no other company track you through TunTun.</p>
 <h2>5. Where data is processed</h2>
 <ul>
 <li>Our server and its database copies are in a data centre in the European Union.</li>
 <li>ACRCloud is a company in Singapore. For TunTun it processes recordings in Ireland (EU), and its terms keep the data of an EU project in the European Economic Area. Singapore has no EU adequacy decision; where a transfer outside the EEA takes place, ACRCloud's data processing agreement includes the EU standard contractual clauses of 2021. You can ask us for a copy.</li>
 <li>Apple and Google handle what they receive under their own policies, mainly in the United States.</li>
-<li>The countries involved are therefore: the European Union (Ireland and the country of our data centre) and Singapore (ACRCloud's seat); and the United States for Apple and Google.</li>
+<li>Anthropic (only while its features are switched on, section 2.9) is a company in the United States and processes the typed text there. The transfer relies on the EU standard contractual clauses in its data processing terms or on its certification under the EU-US Data Privacy Framework <strong>[unverified]</strong>; you can ask us for a copy.</li>
+<li>The countries involved are therefore: the European Union (Ireland and the country of our data centre) and Singapore (ACRCloud's seat); and the United States for Apple and Google, and for Anthropic while its features are on.</li>
 </ul>
 <h2>6. How long data is kept</h2>
 <div class="table"><table>
@@ -181,6 +210,12 @@ footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--outline);colo
 <tr><td>Erasure journal</td><td>One line per erased installation: the day and a keyed checksum of its identifier, nothing else. Kept only while a database copy made before that erasure may still exist, so that a restore cannot bring the installation back; then removed</td></tr>
 <tr><td>Your email to us and our answer</td><td>As long as needed to answer and to show how we handled the request, at most 3 years <strong>[provisional]</strong></td></tr>
 <tr><td>At ACRCloud</td><td>The sound: not kept after processing. The fingerprint, identifiers and result: while our ACRCloud plan lasts. None of it is linked to your installation</td></tr>
+<tr><td>Words and descriptions you type (section 2.9)</td><td>Not kept: in memory for the duration of the request only. Their checksum and length stay with the search (30 days)</td></tr>
+<tr><td>The record of a purchase, the counts of free results and unlocks given back, and the store's messages about a purchase (section 2.10)</td><td>While the installation exists: they go when it is erased (&quot;Delete my data&quot;, or 395 days without contact) <strong>[unverified]</strong>. Whether a purchase keeps its link to a search after the search is deleted at 30 days: <strong>[unverified]</strong></td></tr>
+<tr><td>Whether a search's result is open or closed, and how it was opened (section 2.10)</td><td>With the search: 30 days <strong>[unverified]</strong></td></tr>
+<tr><td>The store's proof of purchase (signed transaction, purchase token)</td><td>The signed transaction: not kept, checked in memory. The Google Play purchase token: kept as part of the purchase record, deleted with it. On your phone, a proof the server has not confirmed yet: until the server answers</td></tr>
+<tr><td>At Apple and Google, for purchases</td><td>Under their own terms and policies; we do not control it</td></tr>
+<tr><td>At Anthropic</td><td>Only for the limited time its API terms set for our account, then deleted <strong>[unverified]</strong>. Not linked to your installation</td></tr>
 <tr><td>Facts about songs (title, artist, identifiers in music services) and overall counters</td><td>No limit: they are linked neither to an installation nor to a person</td></tr>
 </tbody>
 </table></div>
@@ -199,9 +234,9 @@ footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--outline);colo
 </ul>
 <p>How:</p>
 <ul>
-<li><strong>Erase</strong>: &quot;Delete my data&quot; in Settings (after a confirmation). The server deletes the installation and everything derived from it: kept recordings (files first, then rows), the consent log, the searches with the songs found and your answers, the counters. The old installation key stops working. The app erases its key, its history (and with it the song on the Android widget) and your consent answer, then asks the consent question again. Language, vibration and sound settings stay. If the server cannot be reached, the app erases nothing and says so; it never claims a deletion that did not happen.</li>
+<li><strong>Erase</strong>: &quot;Delete my data&quot; in Settings (after a confirmation). The server deletes the installation and everything derived from it: kept recordings (files first, then rows), the consent log, the searches with the songs found and your answers, the counters, and the records of your purchases with the counts of free results and unlocks given back. Unlocks given back and not used are lost, and a purchase cannot be restored on a new installation (terms of use, section 4.2). The old installation key stops working. The app erases its key, its history (and with it the song on the Android widget) and your consent answer, then asks the consent question again. Language, vibration and sound settings stay. If the server cannot be reached, the app erases nothing and says so; it never claims a deletion that did not happen.</li>
 <li><strong>Withdraw consent</strong>: the &quot;Help improve TunTun&quot; switch in Settings (section 2.5).</li>
-<li><strong>Get a copy (access and portability)</strong>: &quot;Get a copy of my data&quot; in Settings → My data. The app asks the server, with the installation's own key, for everything it keeps about your installation and opens your phone's share menu with a JSON file: the installation record, your searches with the songs found and your answers, the consent log, the list of kept recordings (not the sound) and the counters. Nothing else is needed to prove who you are. You can do this a few times an hour.</li>
+<li><strong>Get a copy (access and portability)</strong>: &quot;Get a copy of my data&quot; in Settings → My data. The app asks the server, with the installation's own key, for everything it keeps about your installation and opens your phone's share menu with a JSON file: the installation record, your searches with the songs found and your answers, the consent log, the list of kept recordings (not the sound), the counters and, from version 1.1, the records of your purchases and the counts of free results and unlocks given back, without the songs of a result that is still closed <strong>[unverified]</strong>. Nothing else is needed to prove who you are. You can do this a few times an hour.</li>
 <li><strong>Everything else</strong>: write to talero.dev@gmail.com and quote your installation code (Settings → About). If you cannot open the app any more, tell us what you can (for example the day of your last search); we will try to find the installation, but without the code we may not be able to.</li>
 </ul>
 <p>We answer within one month. For a complex request we may take two more months; we tell you within the first month and say why. Where your law sets a shorter time, we keep to it (section 13). Answering is free. A copy by email is the same JSON file as the one in the app; you can also ask for the kept recordings themselves. Because the installation code is short, we send a copy by email only after a check that the request comes from the person who uses that installation (a detail that only the app shows); the copy in the app needs no check. We never ask for documents.</p>
@@ -210,11 +245,13 @@ footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--outline);colo
 <li>server logs within their 14 days: they hold no sound and no key, only the first 8 characters of a checksum of the installation identifier;</li>
 <li>nightly database copies, until they are replaced within 7 days. If the database is ever restored from such a copy, every installation erased after it was made is erased again before the service starts (the erasure journal);</li>
 <li>what ACRCloud keeps (section 6), which is not linked to your installation;</li>
-<li>facts about songs and overall counters, which are not linked to an installation.</li>
+<li>what Anthropic keeps for its limited time (section 6), which is not linked to your installation;</li>
+<li>facts about songs and overall counters, which are not linked to an installation;</li>
+<li>what Apple and Google keep about your purchases and your store account, under their own policies.</li>
 </ul>
 <p>Removing the app erases what is on the phone; the data on the server then stays until its periods run out (an installation with no contact is erased after 395 days). To erase it at once, press &quot;Delete my data&quot; before removing the app.</p>
 <h2>8. Server logs and statistics</h2>
-<p>One log line per request: time, request number, operation, status, error code, processing time and the first 8 characters of a checksum of the installation identifier. Never written: sound, lyrics and recognised words, hints, the installation key, the IP address, the full installation identifier, keys and responses of other services.</p>
+<p>One log line per request: time, request number, operation, status, error code, processing time and the first 8 characters of a checksum of the installation identifier. Never written: sound, lyrics and recognised words, typed words and descriptions, hints, the installation key, the IP address, the full installation identifier, keys and responses of other services, the store's proof of a purchase (signed transaction, purchase token) and the content of the stores' messages.</p>
 <p>Counts of the server's work (requests, errors, search outcomes) and the daily reports we read (searches, outcomes, confirmations, how searches were started, the share of installations with &quot;Help improve TunTun&quot; on) hold nothing that points to an installation or a recording.</p>
 <h2>9. Security</h2>
 <ul>
@@ -233,6 +270,7 @@ footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--outline);colo
 <h2>12. No profiling, no tracking, no automated decisions</h2>
 <ul>
 <li>TunTun ranks possible songs automatically: that is the service. We make no decision about you with legal or similarly significant effects, and we do no profiling.</li>
+<li>When a song on the result screen was suggested only by the AI service from what you typed, the card says so.</li>
 <li>TunTun does not track you over time or across other companies' websites or apps, and lets no other company do so through TunTun or this website. Because there is no such tracking, nothing changes in response to a browser &quot;Do Not Track&quot; signal or a similar setting.</li>
 <li>This website sets no cookies, runs no scripts and loads nothing from other sites.</li>
 </ul>
@@ -242,12 +280,12 @@ footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--outline);colo
 <li>The legal bases are in section 3, the representatives in section 1, the transfers in section 5.</li>
 <li>You can complain to the data protection authority of the EU or EEA country where you live, work or think your rights were infringed (list: <a href="https://www.edpb.europa.eu/about-edpb/about-edpb/members_en">https://www.edpb.europa.eu/about-edpb/about-edpb/members_en</a>), in the United Kingdom to the ICO (<a href="https://ico.org.uk/make-a-complaint/">https://ico.org.uk/make-a-complaint/</a>), in Switzerland to the FDPIC (<a href="https://www.edoeb.admin.ch/">https://www.edoeb.admin.ch/</a>).</li>
 <li>United Kingdom: you can first complain to us at talero.dev@gmail.com; we acknowledge a complaint within 30 days and answer without undue delay.</li>
-<li>Switzerland: recipients abroad are in Ireland and Singapore (ACRCloud) and the country of our EU data centre; for Apple and Google, the United States (section 5).</li>
+<li>Switzerland: recipients abroad are in Ireland and Singapore (ACRCloud) and the country of our EU data centre; for Apple and Google, and for Anthropic while its features are on, the United States (section 5).</li>
 </ul>
 <h3>13.2. United States</h3>
 <ul>
-<li><strong>Categories of personal information</strong> we collect: an identifier (the random installation identifier); audio (the recording, processed and not kept unless you opt in); search activity in TunTun (section 2.3); the language, region, platform and app version. We draw no inferences about you.</li>
-<li><strong>Categories of recipients</strong>: our service providers (ACRCloud, our host) and, for their own services, Apple and Google (section 4).</li>
+<li><strong>Categories of personal information</strong> we collect: an identifier (the random installation identifier); audio (the recording, processed and not kept unless you opt in); search activity in TunTun (section 2.3), including words or a description you type to narrow a search (processed, not kept); the language, region, platform and app version; if you pay to open a result, commercial information: the record of your purchases and the counts of free results and unlocks given back (section 2.10), without any payment details. We draw no inferences about you.</li>
+<li><strong>Categories of recipients</strong>: our service providers (ACRCloud, our host, and Anthropic and a lyrics search while those features are on) and, for their own services, Apple and Google (section 4).</li>
 <li><strong>We do not sell or share personal information</strong>, do no targeted advertising and no profiling. We do not use sensitive personal information to infer characteristics about you.</li>
 <li><strong>Your voice</strong> is not used to create a voiceprint or identify you (section 2.8). TunTun collects no consumer health data.</li>
 <li><strong>Do Not Track</strong>: see section 12. No other party collects information about your activity across sites or apps through TunTun.</li>
@@ -259,7 +297,7 @@ footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--outline);colo
 <ul>
 <li>The person in charge of the protection of personal information, accountable for this policy, is Talero Apps, operator of TunTun, at talero.dev@gmail.com.</li>
 <li><strong>Complaints</strong>: write to that address. We answer within 30 days. If you are not satisfied, you can complain to the Commission d'accès à l'information du Québec (<a href="https://www.cai.gouv.qc.ca/">https://www.cai.gouv.qc.ca/</a>) or to the Office of the Privacy Commissioner of Canada (<a href="https://www.priv.gc.ca/">https://www.priv.gc.ca/</a>).</li>
-<li><strong>Data leaves Quebec and Canada</strong>: it is processed on our server in the European Union and by ACRCloud in Ireland (section 5). Before sending it outside Quebec we assessed the privacy impact, and ACRCloud is bound by a written agreement.</li>
+<li><strong>Data leaves Quebec and Canada</strong>: it is processed on our server in the European Union and by ACRCloud in Ireland, and typed words and descriptions by Anthropic in the United States while those features are on (section 5). Before sending it outside Quebec we assessed the privacy impact, and each of them is bound by a written agreement.</li>
 <li>TunTun has no function that identifies, locates or profiles you. The most private setting is the default: &quot;Help improve TunTun&quot; is off until you turn it on.</li>
 <li>You can get your data in a structured, commonly used format (section 7). In Quebec you must be 14 or older to use TunTun.</li>
 </ul>
@@ -299,10 +337,11 @@ footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--outline);colo
 <tbody>
 <tr><td>Our hosting provider in the EU</td><td>Everything in section 2.3 to 2.5</td><td>A member state of the European Union</td><td>At each use, over an encrypted connection</td><td>Running the service</td><td>Section 6</td></tr>
 <tr><td>ACRCloud PTE. LTD., contact@acrcloud.com</td><td>The sound file of each search</td><td>Ireland (company in Singapore)</td><td>At each search, over an encrypted connection from our server</td><td>Finding the song</td><td>Sound not kept; fingerprint and result while our plan lasts</td></tr>
+<tr><td>Anthropic PBC, privacy@anthropic.com <strong>[unverified]</strong></td><td>Words or a description you type to narrow a search</td><td>United States</td><td>Each time you send such a hint while the feature is on, over an encrypted connection from our server</td><td>Working out which songs the text may mean</td><td>The limited time of its API terms <strong>[unverified]</strong></td></tr>
 </tbody>
 </table></div>
 <ul>
-<li>You can refuse these transfers by not searching; TunTun cannot work without them.</li>
+<li>You can refuse these transfers by not searching; TunTun cannot work without them. The transfer to Anthropic you can refuse by not typing words or a description; searching still works.</li>
 <li><strong>Destruction</strong>: data is deleted automatically when its period ends (section 6), by a job that runs every hour; files are deleted first, then database rows; database copies are overwritten within 7 days. We keep no paper records. You can complain to the Personal Information Protection Commission (<a href="https://www.pipc.go.kr/eng/">https://www.pipc.go.kr/eng/</a>).</li>
 </ul>
 <h3>13.9. Singapore, the Philippines, New Zealand, Australia</h3>
@@ -324,7 +363,11 @@ footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--outline);colo
 <li>When the Digital Personal Data Protection Rules apply to us (expected from May 2027), you will also be able to complain to the Data Protection Board of India. We will update this section before then.</li>
 </ul>
 <h3>13.12. Russian Federation</h3>
-<p>TunTun is not offered in the Russian Federation: it is not available in the Russian App Store and Google Play storefronts and is not intended for use there. &quot;Help improve TunTun&quot; is not offered to an installation whose region is the Russian Federation. The Russian version of this policy is for Russian speakers in other countries.</p>
+<ul>
+<li>Your data is stored and processed in the European Union (section 5). TunTun has no server in the Russian Federation.</li>
+<li>&quot;Help improve TunTun&quot; is not offered to an installation whose region is the Russian Federation: no recording of your voice is kept; it is processed in memory only for the search.</li>
+<li>Your voice is not biometric data for TunTun: it is never used to identify you (section 2.8).</li>
+</ul>
 <h2>14. Changes to this policy</h2>
 <p>This policy has a version and an effective date at the top. If we change it in a material way, we announce it on this page and in the notes of the app update (“What’s New” in the App Store and Google Play) before it takes effect, and update the version and the date; your &quot;Help improve TunTun&quot; answer is then asked again, because an earlier &quot;yes&quot; covers only the version you saw. Small corrections that change nothing for you are made on this page. Earlier versions are available on request. The version in force is always at <a href="https://talero-dev.github.io/tuntun/privacy">https://talero-dev.github.io/tuntun/privacy</a>.</p>
 <h2>15. Contact</h2>
