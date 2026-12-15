@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ambiera press kit — Talero Apps</title>
+<meta name="description" content="Press kit for Ambiera — Focus Sounds, an Android app that combines an ambient sound mixer with a Pomodoro timer: fact sheet, descriptions, screenshots, icon and contact.">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#F6FBF3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E1512" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://talero-dev.github.io/apps/ambiera/press/">
+<link rel="icon" href="../icon.png" type="image/png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Talero Apps">
+<meta property="og:title" content="Ambiera press kit">
+<meta property="og:description" content="Fact sheet, descriptions, screenshots and icon for Ambiera — Focus Sounds for Android.">
+<meta property="og:url" content="https://talero-dev.github.io/apps/ambiera/press/">
+<meta property="og:image" content="https://talero-dev.github.io/apps/ambiera/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+@font-face{font-family:"Onest";src:url("../../../pitchme/assets/fonts/onest.ttf") format("truetype");font-weight:400 700;font-style:normal;font-display:swap}
+:root{
+  color-scheme:light dark;
+  --canvas:#F6FBF3;--surface:#FFFFFF;--sunken:#E8F1EA;--ink:#14201A;--ink2:#4E6355;--rule:#D6E3D9;
+  --primary:#1B6B4A;--on-primary:#FFFFFF;--accent:#A4F4C6;
+  --e1:0 1px 3px rgba(20,32,26,.06);--e2:0 14px 40px rgba(20,32,26,.18);
+  --r-sm:8px;--r-md:16px;--r-lg:24px;
+  --sans:"Onest",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--canvas:#0E1512;--surface:#16201B;--sunken:#0A100D;--ink:#E3EDE6;--ink2:#A9BDB0;--rule:#24332B;
+    --primary:#89D8A8;--on-primary:#00391E;--accent:#1F5A3E;--e1:none;--e2:0 14px 40px rgba(0,0,0,.45)}
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--canvas);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-wrap:break-word}
+img{display:block;max-width:100%;height:auto}
+a{color:var(--primary);text-underline-offset:.18em}
+:focus-visible{outline:2px solid var(--primary);outline-offset:3px;border-radius:4px}
+h1,h2,h3{line-height:1.15;margin:0 0 .5em;letter-spacing:-.015em;text-wrap:balance}
+h1{font-size:clamp(2.1rem,1.4rem + 3.2vw,3.5rem);font-weight:700}
+h2{font-size:clamp(1.45rem,1.2rem + 1.2vw,2rem);font-weight:700}
+h3{font-size:1.1rem;font-weight:600}
+p{margin:0 0 1em}
+.wrap{max-width:68rem;margin:0 auto;padding-inline:16px}
+@media (min-width:600px){.wrap{padding-inline:24px}}
+.muted{color:var(--ink2)}
+.small{font-size:.9rem}
+header.top{border-bottom:1px solid var(--rule)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;min-height:56px;gap:12px}
+header.top a{color:var(--ink);text-decoration:none;font-weight:600}
+.hero{padding-block:clamp(36px,7vw,88px);display:grid;gap:40px;align-items:center}
+@media (min-width:880px){.hero{grid-template-columns:1.1fr .9fr}}
+.app-id{display:flex;align-items:center;gap:14px;margin-bottom:20px}
+.app-id img{width:64px;height:64px;border-radius:15px;box-shadow:var(--e1)}
+.app-id span{font-weight:600}
+.lead{font-size:1.2rem;color:var(--ink2);max-width:34rem}
+.cta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;margin-top:24px}
+.badge img{width:200px;height:auto}
+.phones{display:flex;gap:16px;justify-content:center}
+.phones img{width:min(44vw,230px);border-radius:22px;box-shadow:var(--e2)}
+.phones img:nth-child(2){margin-top:48px}
+section{padding-block:clamp(36px,6vw,72px);border-top:1px solid var(--rule)}
+.grid{display:grid;gap:16px}
+@media (min-width:700px){.grid{grid-template-columns:repeat(3,1fr)}}
+.card{background:var(--surface);border:1px solid var(--rule);border-radius:var(--r-md);padding:20px;box-shadow:var(--e1)}
+.card p{margin:0;color:var(--ink2)}
+.scenes{display:flex;flex-wrap:wrap;gap:8px;padding:0;list-style:none;margin:0}
+.scenes li{background:var(--sunken);border-radius:999px;padding:.35em .9em;font-size:.95rem}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px}
+.shots img{border-radius:16px;box-shadow:var(--e1);width:100%}
+details{border-bottom:1px solid var(--rule);padding:14px 0}
+summary{cursor:pointer;font-weight:600}
+details p{margin:.6em 0 0;color:var(--ink2)}
+footer{border-top:1px solid var(--rule);padding-block:28px 40px;font-size:.92rem;color:var(--ink2)}
+footer a{color:var(--ink)}
+.facts{width:100%;border-collapse:collapse}
+.facts th,.facts td{text-align:left;vertical-align:top;padding:10px 12px 10px 0;border-bottom:1px solid var(--rule)}
+.facts th{width:11rem;color:var(--ink2);font-weight:500}
+blockquote{margin:0;padding:16px 20px;border-left:3px solid var(--primary);background:var(--surface);border-radius:0 var(--r-md) var(--r-md) 0}
+.dl{display:inline-block;background:var(--primary);color:var(--on-primary);padding:.6em 1.1em;border-radius:999px;text-decoration:none;font-weight:600}
+.shots a{display:block}
+.shots figcaption{font-size:.85rem;color:var(--ink2);margin-top:6px}
+.wide img{border-radius:var(--r-md);box-shadow:var(--e1)}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a href="../">← Ambiera</a>
+    <a class="small" href="https://play.google.com/store/apps/details?id=com.talero.ambiera&amp;referrer=utm_source%3Dpress_kit%26utm_medium%3Dpr%26utm_campaign%3Dpress_kit">Google Play</a>
+  </div>
+</header>
+<main>
+  <div class="wrap" style="padding-block:clamp(32px,6vw,64px)">
+    <div class="app-id"><img src="../icon.png" width="64" height="64" alt=""><span>Ambiera — Focus Sounds</span></div>
+    <h1>Press kit</h1>
+    <p class="lead">Everything you need to write about Ambiera. All text and images on this page may be used freely in coverage of the app.</p>
+    <p><a class="dl" href="ambiera-press-kit.zip" download>Download all assets (ZIP, 4.2 MB)</a></p>
+  </div>
+
+  <section>
+    <div class="wrap" style="max-width:46rem">
+      <h2>Fact sheet</h2>
+      <table class="facts">
+        <tr><th>App</th><td>Ambiera — Focus Sounds</td></tr>
+        <tr><th>Developer</th><td>Talero Apps — independent developer, Warsaw, Poland</td></tr>
+        <tr><th>Platform</th><td>Android 8.0 and later, Google Play</td></tr>
+        <tr><th>Price</th><td>Free, supported by ads. Ads are muted and never shown on the player screen.</td></tr>
+        <tr><th>Category</th><td>Productivity</td></tr>
+        <tr><th>Released</th><td>December 2026 (version 1.1.2)</td></tr>
+        <tr><th>Interface</th><td>English</td></tr>
+        <tr><th>Account</th><td>Not needed; data stays on the device</td></tr>
+        <tr><th>Google Play</th><td><a href="https://play.google.com/store/apps/details?id=com.talero.ambiera&amp;referrer=utm_source%3Dpress_kit%26utm_medium%3Dpr%26utm_campaign%3Dpress_kit">play.google.com/store/apps/details?id=com.talero.ambiera</a></td></tr>
+        <tr><th>Website</th><td><a href="../">talero-dev.github.io/apps/ambiera</a></td></tr>
+        <tr><th>Contact</th><td><a href="mailto:talero.dev@gmail.com">talero.dev@gmail.com</a></td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap" style="max-width:46rem">
+      <h2>Descriptions</h2>
+      <h3>One line</h3>
+      <p>Ambiera is a free Android app that lets you mix rain, café and forest sounds into your own focus space, with a Pomodoro timer built in.</p>
+      <h3>Short</h3>
+      <p>Ambiera combines an ambient sound mixer and a focus timer in one flow: pick one of eight scenes — a rainy café, a forest, a library, a night train — turn its sound layers up or down, and start a Pomodoro. Each scene is a living illustration that reacts to the mix. Stats, streaks and saved mixes help make focus a daily habit.</p>
+      <h3>Long</h3>
+      <p>Most focus apps make you choose: a sound machine or a timer. Ambiera puts both into one calm flow.</p>
+      <p>You start with a scene. There are eight — Rainy Café, Forest, Ocean Shore, Campfire, Library, Night Train, Night City and Mountain Cabin — and each is built from four or five separate sound layers: rain and distant thunder, café chatter and an espresso machine, birdsong and a creek, a crackling fire, a ticking library clock. Every layer has its own volume, so the background is exactly as busy or as quiet as you need. The scene itself is a living illustration that follows the mix: turn the rain up and it pours.</p>
+      <p>Then you start the timer — Pomodoro (25/5), Deep Focus (50/10), your own lengths, or infinite ambience. You set the focus time by dragging an arc across the sky. When the session ends Ambiera chimes gently and rolls into the break on its own.</p>
+      <p>Sessions add up to daily, weekly and monthly stats, streaks and achievements. Favourite mixes are saved for one-tap starts. The app needs no account, keeps playing with the screen off and pauses for calls.</p>
+      <h3>Key features</h3>
+      <ul>
+        <li>8 ambient scenes, 35 sound layers, individual volume per layer</li>
+        <li>Living scene illustrations that react to the mix</li>
+        <li>Pomodoro 25/5, Deep Focus 50/10, custom and infinite timer; drag-to-set timer arc</li>
+        <li>Saved mixes; daily, weekly and monthly focus stats; streaks and 10 achievements</li>
+        <li>Background playback with media controls; pauses for calls and unplugged headphones</li>
+        <li>Light and dark themes, Material You colours; no sign-up</li>
+      </ul>
+      <h3>From the developer</h3>
+      <blockquote>“I wanted the café I study best in to fit in my pocket — and to tell me when to take a break. Ambiera is that: a quiet place you build yourself, and a timer that keeps you honest.”<br><span class="muted small">— Leu Krasouski, developer, Talero Apps</span></blockquote>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Screenshots</h2>
+      <p class="muted">Real app screens captured on an Android emulator. Click for the full-size PNG.</p>
+      <div class="shots">
+        <figure style="margin:0"><a href="assets/01_rainy_cafe.png"><img src="thumbs/01_rainy_cafe.webp" width="360" height="640" loading="lazy" alt="Rainy Café scene with the Pomodoro timer."></a><figcaption>Rainy Café scene with the Pomodoro timer · PNG 1080×1920</figcaption></figure>
+        <figure style="margin:0"><a href="assets/02_mix_layers.png"><img src="thumbs/02_mix_layers.webp" width="360" height="640" loading="lazy" alt="Forest scene: each sound layer has its own volume."></a><figcaption>Forest scene: each sound layer has its own volume · PNG 1080×1920</figcaption></figure>
+        <figure style="margin:0"><a href="assets/03_timer.png"><img src="thumbs/03_timer.webp" width="360" height="640" loading="lazy" alt="Setting Deep Focus 50/10 on the timer arc."></a><figcaption>Setting Deep Focus 50/10 on the timer arc · PNG 1080×1920</figcaption></figure>
+        <figure style="margin:0"><a href="assets/04_scenes.png"><img src="thumbs/04_scenes.webp" width="360" height="640" loading="lazy" alt="The scene list."></a><figcaption>The scene list · PNG 1080×1920</figcaption></figure>
+        <figure style="margin:0"><a href="assets/05_stats.png"><img src="thumbs/05_stats.webp" width="360" height="640" loading="lazy" alt="Focus stats, streak and achievements."></a><figcaption>Focus stats, streak and achievements · PNG 1080×1920</figcaption></figure>
+        <figure style="margin:0"><a href="assets/06_mixes.png"><img src="thumbs/06_mixes.webp" width="360" height="640" loading="lazy" alt="Saved mixes."></a><figcaption>Saved mixes · PNG 1080×1920</figcaption></figure>
+        <figure style="margin:0"><a href="assets/07_campfire.png"><img src="thumbs/07_campfire.webp" width="360" height="640" loading="lazy" alt="Campfire scene."></a><figcaption>Campfire scene · PNG 1080×1920</figcaption></figure>
+        <figure style="margin:0"><a href="assets/08_screen_off.png"><img src="thumbs/08_screen_off.webp" width="360" height="640" loading="lazy" alt="Library scene; playback continues with the screen off."></a><figcaption>Library scene; playback continues with the screen off · PNG 1080×1920</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Logo and banner</h2>
+      <div class="grid">
+        <figure class="wide" style="margin:0"><a href="assets/icon_512.png"><img src="assets/icon_512.png" width="160" height="160" loading="lazy" alt="Ambiera app icon."></a><figcaption class="small muted">App icon · PNG 512×512</figcaption></figure>
+        <figure class="wide" style="margin:0;grid-column:span 2"><a href="assets/feature_graphic_1024x500.png"><img src="assets/feature_graphic_1024x500.png" width="1024" height="500" loading="lazy" alt="Ambiera banner with the logo."></a><figcaption class="small muted">Banner · PNG 1024×500</figcaption></figure>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <p>Questions or an interview request: <a href="mailto:talero.dev@gmail.com">talero.dev@gmail.com</a>. <a href="../">Ambiera</a> · <a href="../../../">Talero Apps</a></p>
+    <p class="small">Google Play and the Google Play logo are trademarks of Google LLC.</p>
+  </div>
+</footer>
+</body>
+</html>
